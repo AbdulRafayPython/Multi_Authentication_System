@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAS · Recovery code</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 4 6v6c0 5 3.5 9.2 8 10 4.5-.8 8-5 8-10V6l-8-4Z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <span class="brand-name">MAS</span>
+      </div>
+
+      <h1>Use a recovery code</h1>
+      <p class="subtitle">Lost your authenticator or can't access your email? Enter one of the backup codes you saved at setup.</p>
+
+      <form id="recoveryForm" novalidate>
+        <div class="field">
+          <label for="code">Recovery code</label>
+          <input id="code" class="input"
+                 type="text" autocomplete="off"
+                 placeholder="XXXXX-XXXXX" required
+                 style="text-align:center; font-family: monospace; letter-spacing: 4px; font-size: 18px;" />
+          <div class="hint">Each code works once. After signing in, regenerate fresh codes from Security.</div>
+        </div>
+
+        <div id="msg" class="message"></div>
+
+        <button class="btn btn-primary" type="submit" id="submitBtn">Sign in with recovery code</button>
+      </form>
+
+      <p class="foot"><a href="/otp.html">← Use OTP instead</a></p>
+    </section>
+  </main>
+
+  <script src="/js/recovery.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAS · Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="dashboard-page">
+  <div class="dashboard">
+    <header class="dash-header">
+      <div class="who">
+        <div class="avatar" id="avatar">·</div>
+        <div>
+          <strong id="userName">…</strong>
+          <span id="userEmail">…</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <a class="btn btn-ghost" href="/security.html">Security</a>
+        <button class="btn btn-ghost" id="logoutBtn">Sign out</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="tile ok">
+        <h3>Session</h3>
+        <div class="big">Active</div>
+        <p>Authenticated with multi-factor.</p>
+      </div>
+      <div class="tile">
+        <h3>Account created</h3>
+        <div class="big" id="createdAt">—</div>
+        <p>Password stored as bcrypt hash.</p>
+      </div>
+      <div class="tile">
+        <h3>Session expires</h3>
+        <div class="big" id="expires">—</div>
+        <p>JWT signed with HMAC-SHA256.</p>
+      </div>
+    </div>
+
+    <section class="security">
+      <h2>Security factors verified this session</h2>
+      <div class="factors" id="factorsList">
+        <div class="factor">
+          <div class="badge">✓</div>
+          <div class="text">
+            Password (bcrypt cost 12)
+            <small>Something you know.</small>
+          </div>
+        </div>
+        <div class="factor" id="otpFactor">
+          <div class="badge">✓</div>
+          <div class="text" id="otpFactorText">
+            One-time code (TOTP · RFC 6238)
+            <small>Something you have.</small>
+          </div>
+        </div>
+        <div class="factor" id="pinFactor" style="display:none;">
+          <div class="badge">✓</div>
+          <div class="text">
+            Security PIN (bcrypt-hashed)
+            <small>Second knowledge factor.</small>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:14px;font-size:13px;color:var(--text-dim);">
+        Manage factors, trusted devices, and recovery codes on the
+        <a href="/security.html" style="color:var(--accent);">Security page</a>.
+      </p>
+    </section>
+  </div>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

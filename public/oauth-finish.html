@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAS · Signing you in…</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card" style="text-align:center;">
+      <div class="brand" style="justify-content:center;">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 4 6v6c0 5 3.5 9.2 8 10 4.5-.8 8-5 8-10V6l-8-4Z"/>
+          </svg>
+        </div>
+      </div>
+      <h1>Signing you in…</h1>
+      <p class="subtitle">Hang on a moment.</p>
+      <span class="spinner" style="width:24px;height:24px;border-width:3px;"></span>
+    </section>
+  </main>
+  <script>
+    (function () {
+      const hash = window.location.hash.slice(1);
+      const params = new URLSearchParams(hash);
+      const token = params.get('token');
+      if (token) {
+        localStorage.setItem('mas.session', token);
+        window.location.replace('/dashboard.html');
+      } else {
+        window.location.replace('/index.html?oauth_error=no_token');
+      }
+    })();
+  </script>
+</body>
+</html>

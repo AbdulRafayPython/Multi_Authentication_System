@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAS · Security</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="dashboard-page">
+  <div class="dashboard">
+    <header class="dash-header">
+      <div class="who">
+        <a href="/dashboard.html" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:14px;">
+          <div class="avatar" id="avatar">·</div>
+          <div>
+            <strong id="userName">…</strong>
+            <span id="userEmail">…</span>
+          </div>
+        </a>
+      </div>
+      <a class="btn btn-ghost" href="/dashboard.html">← Dashboard</a>
+    </header>
+
+    <!-- ============================================================
+         Authentication factors
+         ============================================================ -->
+    <section class="security">
+      <h2>Authentication factors</h2>
+      <div class="factors">
+        <div class="factor">
+          <div class="badge">✓</div>
+          <div class="text">
+            Password (bcrypt cost 12)
+            <small>Something you know — required for every sign-in.</small>
+          </div>
+        </div>
+
+        <div class="factor" id="totpRow">
+          <div class="badge off" id="totpBadge">·</div>
+          <div class="text">
+            <strong id="totpLabel">Authenticator app</strong>
+            <small id="totpHint">Loading…</small>
+          </div>
+          <div class="actions">
+            <button class="btn btn-ghost" id="totpSetupBtn">Set up app</button>
+            <button class="btn btn-danger" id="totpDisableBtn" style="display:none;">Disable</button>
+          </div>
+        </div>
+
+        <div class="factor" id="pinRow">
+          <div class="badge off" id="pinBadge">·</div>
+          <div class="text">
+            <strong>Security PIN</strong>
+            <small id="pinHint">A second knowledge factor — 4 to 6 digits.</small>
+          </div>
+          <div class="actions">
+            <button class="btn btn-ghost" id="pinSetBtn">Set PIN</button>
+            <button class="btn btn-danger" id="pinRemoveBtn" style="display:none;">Remove</button>
+          </div>
+        </div>
+
+        <div class="factor" id="recoveryRow">
+          <div class="badge off" id="recoveryBadge">·</div>
+          <div class="text">
+            <strong>Recovery codes</strong>
+            <small id="recoveryHint">10 single-use backup codes for if you lose access.</small>
+          </div>
+          <div class="actions">
+            <button class="btn btn-ghost" id="recoveryGenBtn">Generate</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Trusted devices
+         ============================================================ -->
+    <section class="security">
+      <h2>Trusted devices</h2>
+      <p style="color:var(--text-dim);font-size:13.5px;margin:0 0 14px;">
+        These devices skip the second factor for 30 days. Revoke any you don't recognize.
+      </p>
+      <div id="devicesList" class="devices-list">
+        <p style="color:var(--text-faint);font-size:13px;">Loading…</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Recent activity
+         ============================================================ -->
+    <section class="security">
+      <h2>Recent sign-in activity</h2>
+      <div id="activityList" class="activity-list">
+        <p style="color:var(--text-faint);font-size:13px;">Loading…</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================
+       Modal — generic
+       ============================================================ -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal" id="modalBody"></div>
+  </div>
+
+  <script src="/js/security.js"></script>
+</body>
+</html>

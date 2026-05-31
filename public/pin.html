@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAS · Enter PIN</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+            <line x1="9" y1="9" x2="9.01" y2="9"/>
+            <line x1="15" y1="9" x2="15.01" y2="9"/>
+          </svg>
+        </div>
+        <span class="brand-name">MAS</span>
+      </div>
+
+      <h1>One more step</h1>
+      <p class="subtitle">Enter your security PIN — the extra knowledge factor that only you know.</p>
+
+      <form id="pinForm" novalidate>
+        <div class="field">
+          <label for="pin">Security PIN</label>
+          <input id="pin" class="input pin-input"
+                 type="password" inputmode="numeric" pattern="[0-9]{4,6}"
+                 maxlength="6" minlength="4" autocomplete="off"
+                 placeholder="••••" required />
+        </div>
+
+        <label class="check" id="rememberRow" style="display:none;">
+          <input type="checkbox" id="rememberDevice" />
+          Trust this device for 30 days
+        </label>
+
+        <div id="msg" class="message"></div>
+
+        <button class="btn btn-primary" type="submit" id="submitBtn">Verify PIN</button>
+      </form>
+
+      <p class="foot"><a href="/index.html">← Back to sign in</a></p>
+    </section>
+  </main>
+
+  <script src="/js/pin.js"></script>
+</body>
+</html>
